@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1714" />
+  <meta name="application-name" content="App Studio Dashboard" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dashboard" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Unternehmer-Dashboard</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <section id="loginView" class="login-shell">
+    <div class="login-brand"><div class="brand-mark">◆</div><div><div class="brand-name" data-brand-studio>App Studio</div><div class="brand-subtitle" data-brand-dashboard>Unternehmer-Dashboard</div></div></div>
+    <div class="login-card">
+      <div class="eyebrow">GESCHÜTZTER INHABER-BEREICH</div>
+      <h1>Willkommen zurück</h1>
+      <p class="login-copy">Verwalte alle deine Apps, Nutzer, Finanzen und später Abos an einem Ort.</p>
+      <form id="loginForm" novalidate>
+        <label class="field-label" for="email">E-Mail-Adresse</label>
+        <input id="email" class="field" type="email" autocomplete="username" required placeholder="name@beispiel.de" />
+        <label class="field-label" for="password">Passwort</label>
+        <div class="password-wrap"><input id="password" class="field" type="password" autocomplete="current-password" required placeholder="Dein Passwort" /><button id="togglePassword" class="text-button password-toggle" type="button">Anzeigen</button></div>
+        <div id="loginError" class="inline-error hidden" role="alert"></div>
+        <button id="loginButton" class="primary-button" type="submit">Sicher anmelden</button>
+      </form>
+      <div class="security-note"><span>✓</span><span>Admin-Rechte werden serverseitig geprüft. Keine Service-Role-Schlüssel im Browser.</span></div>
+    </div>
+    <div class="login-footer">Multi-App Dashboard · Paket <span data-version>38.2</span><br><button id="installPwaButtonLogin" class="install-pwa-button" type="button">Als App installieren</button></div>
+  </section>
+
+  <section id="dashboardView" class="dashboard-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="sidebar-logo">◆</div><div><strong data-brand-studio>App Studio</strong><small data-brand-dashboard>Unternehmer-Dashboard</small></div></div>
+      <div class="app-switcher-wrap">
+        <label>APP-AUSWAHL</label>
+        <button id="appSwitcherButton" class="app-switcher" type="button"><span class="app-badge" id="selectedAppIcon">A</span><span class="app-switcher-copy"><strong id="selectedAppName">Alle Apps</strong><small id="selectedAppStatus">Gesamtübersicht</small></span><span>⌄</span></button>
+        <div id="appMenu" class="app-menu hidden"></div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview"><span>⌂</span><b>Übersicht</b></button>
+        <button class="nav-item" data-view="apps"><span>▦</span><b>Apps</b></button>
+        <button class="nav-item" data-view="users"><span>♙</span><b>Nutzer</b></button>
+        <button class="nav-item" data-view="approvals"><span>✓</span><b>Elternfreigaben</b></button>
+        <button class="nav-item" data-view="testaccounts"><span>◉</span><b>Test-Accounts</b></button>
+        <button class="nav-item" data-view="finance"><span>€</span><b>Finanzen & Steuer</b></button>
+        <button class="nav-item" data-view="billing"><span>♛</span><b>Abos & Zahlungen</b></button>
+        <button class="nav-item" data-view="statistics"><span>⌁</span><b>Statistiken</b></button>
+        <button class="nav-item" data-view="support"><span>◌</span><b>Support</b></button>
+        <button class="nav-item" data-view="settings"><span>⚙</span><b>Einstellungen</b></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="security-mini"><span>🛡</span><div><strong>Sicher & getrennt</strong><small>Ein Dashboard, getrennte App-Daten.</small></div></div><button id="installPwaButtonSidebar" class="install-pwa-button sidebar-install" type="button">Als App installieren</button><div class="version">Dashboard v<span data-version>38.2</span></div></div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar"><button id="menuButton" class="icon-button menu-button">☰</button><div class="topbar-app-mobile"><span id="mobileSelectedApp">Alle Apps</span></div><div class="topbar-spacer"></div><button id="refreshButton" class="icon-button" title="Aktualisieren">↻</button><div class="admin-chip"><div class="avatar" id="avatarText">AD</div><div class="admin-chip-copy"><strong id="adminName">Admin</strong><small id="adminRole">Inhaber</small></div></div><button id="logoutButton" class="icon-button" title="Abmelden">↪</button></header>
+      <main class="content">
+        <div id="globalError" class="banner-error hidden"></div>
+
+        <section id="view-overview" class="page-view active-page">
+          <div class="page-heading-row"><div><div class="eyebrow">MULTI-APP ZENTRALE</div><h1>Übersicht</h1><p id="welcomeText">Willkommen zurück.</p></div><div class="date-pill" id="dateRange">Letzte 7 Tage</div></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-icon green">♟</div><div class="metric-label">Gesamtnutzer</div><div class="metric-value" id="metricTotal">–</div><div class="metric-change positive" id="metricNew">–</div><div class="metric-caption">ausgewählte App(s)</div></article>
+            <article class="metric-card"><div class="metric-icon blue">●</div><div class="metric-label">Aktive Nutzer</div><div class="metric-value" id="metricActive">–</div><div class="metric-change positive" id="metricActivePct">–</div><div class="metric-caption">letzte 7 Tage</div></article>
+            <article class="metric-card"><div class="metric-icon violet">✓</div><div class="metric-label">Elternfreigaben</div><div class="metric-value" id="metricApproved">–</div><div class="metric-change neutral" id="metricPending">–</div><div class="metric-caption">bestätigt / offen</div></article>
+            <article class="metric-card"><div class="metric-icon orange">♛</div><div class="metric-label">Aktive Abos</div><div class="metric-value" id="metricSubs">0</div><div class="metric-change neutral">Paket 39</div><div class="metric-caption">Store-Anbindung folgt</div></article>
+            <article class="metric-card"><div class="metric-icon green">€</div><div class="metric-label">Monatsumsatz</div><div class="metric-value" id="metricRevenue">0,00 €</div><div class="metric-change positive" id="metricRevenueHint">Finanzcenter</div><div class="metric-caption">erfasste Buchungen</div></article>
+            <article class="metric-card"><div class="metric-icon red">!</div><div class="metric-label">Offene Punkte</div><div class="metric-value" id="metricOpen">–</div><div class="metric-change neutral" id="metricGuardians">–</div><div class="metric-caption">Freigaben</div></article>
+          </div>
+          <div class="dashboard-grid two-columns">
+            <article class="panel"><div class="panel-header"><div><h2>Nutzerentwicklung</h2><p>Neue Konten pro Tag</p></div><span class="panel-badge">7 Tage</span></div><div id="growthChart" class="growth-chart"></div></article>
+            <article class="panel"><div class="panel-header"><div><h2>Nutzer nach Klassen</h2><p>Aktuelle Verteilung</p></div></div><div class="class-distribution"><div id="classDonut" class="donut"><div class="donut-center"><strong id="donutTotal">–</strong><small>Gesamt</small></div></div><div id="classLegend" class="class-legend"></div></div></article>
+          </div>
+          <div class="dashboard-grid lower-grid"><article class="panel recent-panel"><div class="panel-header"><div><h2>Zuletzt registriert</h2><p>Neueste Konten</p></div><button class="panel-link" data-open-view="users">Ansehen</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>App</th><th>Klasse</th><th>Status</th><th>Registriert</th></tr></thead><tbody id="recentUsersBody"></tbody></table></div></article><article class="panel compact-panel"><div class="panel-header"><div><h2>Apps</h2><p>Portfolio</p></div></div><div class="status-list"><div><span>Aktive Apps</span><strong id="appsActive">1</strong></div><div><span>Ausgewählt</span><strong id="appsSelectedShort">Alle</strong></div><div><span>Weitere Apps</span><strong class="tag upcoming">bereit</strong></div></div></article><article class="panel compact-panel"><div class="panel-header"><div><h2>Finanzstatus</h2><p>Dieser Monat</p></div></div><div class="status-list"><div><span>Dokumente</span><strong id="financeDocCount">0</strong></div><div><span>Buchungen</span><strong id="financeTxnCount">0</strong></div><div><span>Steuerberater-Export</span><strong class="tag success">bereit</strong></div></div></article></div>
+        </section>
+
+        <section id="view-apps" class="page-view"><div class="page-heading-row"><div><h1>Apps</h1><p>Dein gesamtes App-Portfolio in einer Zentrale.</p></div><button id="addAppButton" class="secondary-button">+ App vorbereiten</button></div><div id="appsGrid" class="apps-grid"></div><article class="info-panel"><strong>Multi-App-Prinzip</strong><p>Jede App erhält eine feste interne App-ID. Sichtbarer Name, Logo und Farbe können später geändert werden, ohne Nutzer-, Abo- oder Finanzdaten zu verlieren.</p></article></section>
+
+        <section id="view-users" class="page-view"><div class="page-heading-row"><div><h1>Nutzer</h1><p>Konten der ausgewählten App.</p></div><div class="count-pill" id="usersCount">0 Nutzer</div></div><article class="panel"><div class="toolbar"><input id="userSearch" class="search-field" type="search" placeholder="Name, E-Mail, Klasse oder Schule suchen …"/><select id="classFilter" class="select-field"><option value="">Alle Klassen</option><option>7. Klasse</option><option>8. Klasse</option><option>9. Klasse</option><option>10. Klasse</option></select></div><div class="table-wrap big-table"><table><thead><tr><th>Name</th><th>App</th><th>E-Mail</th><th>Klasse</th><th>Schule</th><th>E-Mail</th><th>Elternfreigabe</th><th>Letzter Login</th></tr></thead><tbody id="usersBody"></tbody></table></div></article></section>
+
+        <section id="view-approvals" class="page-view"><div class="page-heading-row"><div><h1>Elternfreigaben</h1><p>Unter-16-Freigaben pro App.</p></div><div class="count-pill" id="approvalsCount">0 Einträge</div></div><article class="panel"><div class="table-wrap big-table"><table><thead><tr><th>Schüler</th><th>App</th><th>Klasse</th><th>Eltern-E-Mail</th><th>Status</th><th>Angefordert</th><th>Bestätigt</th></tr></thead><tbody id="approvalsBody"></tbody></table></div></article></section>
+
+        <section id="view-finance" class="page-view">
+          <div class="page-heading-row"><div><div class="eyebrow">UNTERNEHMENSBEREICH</div><h1>Finanzen & Steuer</h1><p>Monatsabschluss, Plattformabrechnungen, Belege und Steuerberater-Export.</p></div><input id="financeMonth" class="month-field" type="month" /></div>
+          <div class="finance-kpis"><article><span>Umsatz</span><strong id="finRevenue">0,00 €</strong><small>erfasste Erlöse</small></article><article><span>Gebühren</span><strong id="finFees">0,00 €</strong><small>Store/Payment</small></article><article><span>Rückerstattungen</span><strong id="finRefunds">0,00 €</strong><small>Refunds/Stornos</small></article><article><span>Auszahlungen</span><strong id="finPayouts">0,00 €</strong><small>eingegangene Payouts</small></article><article><span>Sonstige Kosten</span><strong id="finExpenses">0,00 €</strong><small>manuell/Belege</small></article><article class="net-card"><span>Netto-Cashflow</span><strong id="finNet">0,00 €</strong><small>vereinfachte Dashboard-Sicht</small></article></div>
+          <div class="dashboard-grid finance-grid">
+            <article class="panel"><div class="panel-header"><div><h2>Monatsabschluss</h2><p>Alle Quellen auf einen Blick</p></div><button id="exportTaxButton" class="panel-link strong">Steuerberater-Export</button></div><div id="financeSourceBreakdown" class="source-breakdown"></div></article>
+            <article class="panel"><div class="panel-header"><div><h2>Schnellbuchung</h2><p>Für Kosten oder Einnahmen außerhalb der Stores</p></div></div><form id="manualTxnForm" class="quick-form"><select id="txnType" class="select-field"><option value="expense">Ausgabe</option><option value="revenue">Einnahme</option><option value="fee">Gebühr</option><option value="refund">Rückerstattung</option><option value="payout">Auszahlung</option></select><input id="txnAmount" class="field" inputmode="decimal" placeholder="Betrag, z. B. 49,90"/><input id="txnDescription" class="field" maxlength="180" placeholder="Beschreibung"/><button class="primary-button compact" type="submit">Buchung erfassen</button></form><div class="form-note">Keine Steuerberechnung: Dieser Bereich ordnet Geschäftsdaten. Steuerliche Bewertung erfolgt später mit deinen Unternehmensdaten bzw. Steuerberater.</div></article>
+          </div>
+          <div class="dashboard-grid finance-lower-grid">
+            <article class="panel"><div class="panel-header"><div><h2>Buchungen</h2><p id="financeTxnLabel">Aktueller Monat</p></div><div class="count-pill" id="financeTxnCountDetail">0</div></div><div class="table-wrap big-table"><table><thead><tr><th>Datum</th><th>App</th><th>Quelle</th><th>Typ</th><th>Beschreibung</th><th>Betrag</th></tr></thead><tbody id="financeTxnsBody"></tbody></table></div></article>
+            <article class="panel"><div class="panel-header"><div><h2>Belegarchiv</h2><p>Apple, Google, Rechnungen, Gebührenbelege</p></div><button id="addDocumentButton" class="panel-link">Metadaten erfassen</button></div><div id="financeDocs" class="document-list"></div></article>
+          </div>
+          <article class="info-panel warning"><strong>Rechnungen</strong><p>Die Rechnungsmaske wird vorbereitet, aber der endgültige Rechnungsversand bleibt gesperrt, bis Firmenname, Anschrift, Steuernummer/USt-ID und Rechnungsnummern-Logik eingerichtet und geprüft sind.</p><button id="invoiceSetupButton" class="secondary-button">Rechnungsbereich vorbereiten</button></article>
+        </section>
+
+        <section id="view-testaccounts" class="page-view placeholder-view"></section><section id="view-billing" class="page-view placeholder-view"></section><section id="view-statistics" class="page-view placeholder-view"></section><section id="view-support" class="page-view placeholder-view"></section><section id="view-settings" class="page-view placeholder-view"></section>
+      </main>
+      <nav class="mobile-nav"><button class="mobile-nav-item active" data-view="overview"><span>⌂</span><small>Übersicht</small></button><button class="mobile-nav-item" data-view="apps"><span>▦</span><small>Apps</small></button><button class="mobile-nav-item" data-view="users"><span>♙</span><small>Nutzer</small></button><button class="mobile-nav-item" data-view="finance"><span>€</span><small>Finanzen</small></button><button class="mobile-nav-item" data-view="settings"><span>•••</span><small>Mehr</small></button></nav>
+    </div>
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch((error) => {
+      console.warn('Service Worker konnte nicht registriert werden:', error)
+    })
+  })
+}
+</script>
+</body>
+</html>
